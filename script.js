@@ -46,6 +46,8 @@
 
   // Player do Spotify: a chave guarda o último link carregado
   const SPOTIFY_CHAVE = 'ranma-quiz-spotify';
+  // Playlist que abre sempre, até alguém colar outra
+  const SPOTIFY_PADRAO = 'https://open.spotify.com/embed/playlist/04czDQpBUcKMhEF2OJBg9L';
   const SPOTIFY_LINK = /(?:open\.spotify\.com\/(?:intl-[a-z]+\/)?|spotify:)(playlist|album|track|artist|show|episode)[/:]([A-Za-z0-9]{22})/;
 
   // Jogadores salvos no navegador (nome, melhor pontuação e partidas)
@@ -649,10 +651,12 @@
   renderJogadores();
   // Em telas menores o player do Spotify começa recolhido (só a barra no canto), para não cobrir o jogo
   if (window.matchMedia('(max-width: 1399px)').matches) el.boxSpotify.open = false;
+  // Começa sempre com a playlist padrão; se alguém colar outra, ela fica salva no navegador
+  let urlInicial = SPOTIFY_PADRAO;
   try {
-    const salvo = localStorage.getItem(SPOTIFY_CHAVE);
-    if (salvo) mostrarSpotify(salvo);
+    urlInicial = localStorage.getItem(SPOTIFY_CHAVE) || SPOTIFY_PADRAO;
   } catch (e) {
-    // Sem armazenamento: começa sem player carregado
+    // Sem armazenamento: usa a playlist padrão
   }
+  mostrarSpotify(urlInicial);
 })();
