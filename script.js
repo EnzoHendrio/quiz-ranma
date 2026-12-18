@@ -659,4 +659,12 @@
     // Sem armazenamento: usa a playlist padrão
   }
   mostrarSpotify(urlInicial);
+  // Navegadores não deixam tocar som sozinhos ao abrir a página: a música começa no primeiro clique ou tecla
+  const tocarNoPrimeiroToque = () => {
+    const src = el.playerSpotify.src;
+    if (!src || src.indexOf('autoplay=1') !== -1) return;
+    el.playerSpotify.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
+  };
+  document.addEventListener('pointerdown', tocarNoPrimeiroToque, { once: true });
+  document.addEventListener('keydown', tocarNoPrimeiroToque, { once: true });
 })();
