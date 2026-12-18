@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem é esse personagem? · Ranma ½</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-masc">
+  <div class="lateral lateral-esq" aria-hidden="true"></div>
+  <div class="lateral lateral-dir" aria-hidden="true"></div>
+
+  <header class="topo">
+    <h1>Quem é esse personagem?</h1>
+    <p class="subtitulo">Ranma ½ · digite o nome do personagem da imagem</p>
+    <button id="btn-tema" class="btn btn-pequeno" type="button">Tema: Masculino (trocar)</button>
+  </header>
+
+  <main>
+    <section id="tela-inicio" class="tela ativa">
+      <div class="painel">
+        <h2>Escolha a dificuldade</h2>
+        <div class="opcoes">
+          <label><input type="radio" name="dificuldade" value="facil"> <strong>Fácil</strong>: só personagens do remake de 2024, com as imagens do remake</label>
+          <label><input type="radio" name="dificuldade" value="medio" checked> <strong>Médio</strong>: personagens do anime, do mangá e do remake (sem os que só aparecem em filme ou jogo)</label>
+          <label><input type="radio" name="dificuldade" value="dificil"> <strong>Difícil</strong>: tudo, incluindo filmes e jogos</label>
+        </div>
+        <h2>Escolha o modo de tempo</h2>
+        <div class="opcoes">
+          <label><input type="radio" name="modo" value="corrido" checked> <strong>Tempo corrido</strong>: cronômetro sobe até o fim do jogo</label>
+          <label><input type="radio" name="modo" value="prefixado"> <strong>Tempo pré-estabelecido</strong>: tempo fixo para cada personagem</label>
+          <label><input type="radio" name="modo" value="sem"> <strong>Sem tempo</strong>: responda com calma</label>
+        </div>
+        <p id="opcao-tempo" hidden>
+          <label for="segundos"><strong>Segundos por personagem:</strong></label>
+          <select id="segundos">
+            <option value="15">15 segundos</option>
+            <option value="20" selected>20 segundos</option>
+            <option value="30">30 segundos</option>
+            <option value="45">45 segundos</option>
+          </select>
+        </p>
+        <h2>Vidas</h2>
+        <div class="opcoes">
+          <label><input type="radio" name="vidas" value="nao" checked> <strong>Sem vidas</strong>: pode errar à vontade</label>
+          <label><input type="radio" name="vidas" value="sim"> <strong>Com 3 vidas</strong>: cada resposta errada, ou cada vez que o nome é revelado (desistir, prenda ou tempo esgotado), tira uma vida; sem vidas, o jogo acaba</label>
+        </div>
+        <h2>Prendas</h2>
+        <div class="opcoes">
+          <label><input type="radio" name="prendas" value="sim" checked> <strong>Com prendas</strong>: para pular, paga-se uma verdade ou desafio</label>
+          <label><input type="radio" name="prendas" value="nao"> <strong>Sem prendas</strong>: não há prenda; ao desistir ou esgotar o tempo, o nome aparece e vai para o próximo, sem ponto</label>
+        </div>
+        <p><label><input type="checkbox" id="alterna-tema"> Trocar o tema (masculino e feminino) a cada personagem</label></p>
+        <h2>Seu nome</h2>
+        <p>
+          <label for="nome-jogador"><strong>Nome do jogador:</strong></label>
+          <input id="nome-jogador" type="text" maxlength="20" placeholder="Ex.: Enzo" autocomplete="off">
+        </p>
+        <div id="jogadores" class="jogadores" aria-live="polite"></div>
+        <button id="btn-limpar" class="btn btn-secundario btn-pequeno" type="button" hidden>Limpar jogadores e pontos salvos</button>
+        <button id="btn-comecar" class="btn" type="button">Começar</button>
+        <p id="info-total"></p>
+      </div>
+    </section>
+
+    <section id="tela-jogo" class="tela">
+      <div class="barra">
+        <span id="progresso"></span>
+        <span id="pontos"></span>
+        <span id="vidas" hidden></span>
+        <span id="cronometro"></span>
+      </div>
+      <div class="painel">
+        <div class="moldura">
+          <img id="imagem" alt="Personagem misterioso">
+        </div>
+        <form id="form-resposta" autocomplete="off">
+          <input id="resposta" type="text" placeholder="Digite o nome do personagem" aria-label="Nome do personagem">
+          <button class="btn" type="submit">Responder</button>
+          <button id="btn-dica" class="btn btn-secundario" type="button">Pedir dica</button>
+        </form>
+        <p id="dica" class="dica" hidden></p>
+        <p id="retorno" class="retorno"></p>
+        <p id="prenda-texto"></p>
+        <div class="acoes">
+          <button id="btn-proximo" class="btn" type="button" hidden>Próximo personagem</button>
+          <button id="btn-prenda" class="btn btn-secundario" type="button">Pagar prenda e avançar</button>
+          <button id="btn-desistir" class="btn btn-secundario" type="button" hidden>Desistir e ver o nome</button>
+          <button id="btn-sair" class="btn btn-secundario" type="button">Sair e salvar pontos</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-fim" class="tela">
+      <div class="painel">
+        <h2 id="titulo-fim">Fim de jogo!</h2>
+        <div id="derrota-caixa" class="derrota-caixa" hidden>
+          <img id="derrota-img" src="" alt="Ranma feminina derrotada">
+          <span class="ko" aria-hidden="true">K.O.</span>
+        </div>
+        <p id="punicao" class="punicao" hidden></p>
+        <p id="resumo"></p>
+        <p id="placar" class="nota"></p>
+        <button id="btn-reiniciar" class="btn" type="button">Jogar de novo</button>
+        <button id="btn-inicio" class="btn btn-secundario" type="button">Voltar à tela inicial</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Player do Spotify: painel fixo no canto, visível em todas as telas (clique no título para recolher) -->
+  <details id="spotify-box" class="spotify" open>
+    <summary><strong>Playlist de Ranma 1/2</strong> (Spotify)</summary>
+    <p class="nota">Cole o link de uma playlist sua do Spotify. Para ouvir a música inteira, faça login na sua conta dentro do próprio player (ou já esteja logado no navegador).</p>
+    <form id="form-spotify" autocomplete="off">
+      <input id="link-spotify" type="text" placeholder="Cole o link da playlist (open.spotify.com/playlist/...)" aria-label="Link da playlist do Spotify">
+      <button class="btn btn-secundario" type="submit">Carregar player</button>
+    </form>
+    <p id="msg-spotify" class="nota" aria-live="polite"></p>
+    <iframe id="player-spotify" title="Player do Spotify" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" hidden></iframe>
+  </details>
+
+  <script src="data.js"></script>
+  <script src="modos.js"></script>
+  <script src="hints.js"></script>
+  <script src="punicoes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

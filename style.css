@@ -1,0 +1,423 @@
+/* Temas: masculino (azul e vermelho do dojo) e feminino (rosa e roxo) */
+.tema-masc {
+  --fundo1: #0a1640;
+  --fundo2: #8e0d17;
+  --destaque: #c1121f;
+  --painel: #f5f1e6;
+  --texto-painel: #111;
+  --texto: #fff;
+}
+
+.tema-fem {
+  --fundo1: #4b0f4a;
+  --fundo2: #ff7eb6;
+  --destaque: #d6336c;
+  --painel: #fff0f7;
+  --texto-painel: #3d0c35;
+  --texto: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(160deg, var(--fundo1), var(--fundo2)) fixed;
+}
+
+/* Textura de pontinhos, estilo página de mangá */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.18) 1.2px, transparent 1.4px);
+  background-size: 9px 9px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.topo {
+  text-align: center;
+  padding: 20px 12px 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 #000;
+}
+
+.subtitulo {
+  margin: 6px 0 12px;
+  opacity: 0.9;
+}
+
+.tela {
+  display: none;
+  max-width: 760px;
+  margin: 0 auto 40px;
+  padding: 0 14px;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+.painel {
+  background: var(--painel);
+  color: var(--texto-painel);
+  border: 4px solid #111;
+  border-radius: 10px;
+  box-shadow: 8px 8px 0 #000;
+  padding: 22px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.painel h2 {
+  margin-top: 0;
+  color: var(--destaque);
+  text-transform: uppercase;
+}
+
+.opcoes {
+  text-align: left;
+}
+
+.opcoes label,
+.painel > p > label {
+  display: block;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 2px solid #111;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+.painel > p > label {
+  text-align: left;
+}
+
+select {
+  padding: 8px;
+  font-size: 1rem;
+  border: 3px solid #111;
+  border-radius: 8px;
+}
+
+.btn {
+  background: var(--destaque);
+  color: #fff;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+  margin-top: 10px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: #fff;
+  color: #111;
+}
+
+.btn-pequeno {
+  margin-top: 6px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: bold;
+  color: #fff;
+  padding: 10px 14px;
+  border: 3px solid #000;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: #0a1640;
+}
+
+.tema-fem .barra {
+  background: #6a1b5f;
+  border-radius: 999px;
+}
+
+.tema-fem .painel {
+  border-radius: 26px;
+}
+
+.moldura {
+  width: 100%;
+  height: min(60vh, 380px);
+  background: #111;
+  border: 4px solid #000;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.moldura img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+input[type="text"] {
+  flex: 1 1 220px;
+  padding: 12px;
+  font-size: 1.05rem;
+  border: 3px solid #111;
+  border-radius: 8px;
+}
+
+.retorno {
+  min-height: 1.6em;
+  font-weight: bold;
+  margin: 10px 0 0;
+}
+
+.retorno.acerto {
+  color: #1e8f4e;
+}
+
+.retorno.erro {
+  color: var(--destaque);
+}
+
+#prenda-texto:not(:empty) {
+  background: #fff3c4;
+  border: 3px dashed #111;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #111;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.retorno.quase {
+  color: #b86e00;
+}
+
+/* Dica: caixa amarela, só aparece quando pedida */
+.dica {
+  background: #fff3c4;
+  color: #111;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 12px 0 0;
+  font-weight: bold;
+}
+
+.dica[hidden] {
+  display: none !important;
+}
+
+/* Laterais: Ranma masculino à esquerda e feminino à direita, em painéis de mangá */
+.lateral {
+  position: fixed;
+  top: 110px;
+  height: 560px;
+  width: 260px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
+  opacity: 0.9;
+}
+
+.lateral-esq {
+  left: 12px;
+  background-image: url('img/bg-masc.webp');
+}
+
+.lateral-dir {
+  right: 12px;
+  background-image: url('img/bg-fem.webp');
+}
+
+/* Personagens espalhados pela página inteira (atrás de tudo) */
+.fundo-espalhado {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fundo-espalhado img {
+  position: absolute;
+  height: 480px;
+  width: auto;
+  opacity: 1;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 1100px) {
+  .lateral {
+    display: none;
+  }
+}
+
+/* Player do Spotify (playlist colada pelo usuário): painel fixo no canto, em todas as telas */
+.spotify {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+  text-align: left;
+  border: 3px solid #111;
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 #000;
+  color: #111;
+  background: var(--painel);
+}
+
+.spotify summary {
+  cursor: pointer;
+  color: var(--destaque);
+  font-size: 0.95rem;
+}
+
+.spotify form {
+  margin-top: 12px;
+}
+
+.spotify input[type="text"] {
+  flex: 1 1 260px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 3px solid #111;
+  border-radius: 8px;
+}
+
+.spotify iframe {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 3px solid #111;
+  border-radius: 12px;
+}
+
+.spotify .nota {
+  font-size: 0.85rem;
+  margin: 10px 0 0;
+  opacity: 0.85;
+}
+
+/* Punição: caixa escura com letra amarela, aparece ao errar ou revelar o nome */
+.punicao {
+  background: #1b0a2e;
+  color: #ffe066;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px 0 0;
+  font-weight: bold;
+}
+
+/* Jogadores salvos na tela inicial */
+.jogadores {
+  margin: 8px 0 12px;
+}
+.jogadores .btn {
+  margin: 4px 6px 4px 0;
+}
+
+/* Vidas: corações na barra */
+#vidas {
+  color: #ffd1dc;
+}
+
+/* Game over: Ranma feminina "acabada" (cinza, torta e com K.O.) */
+.derrota-caixa {
+  position: relative;
+  display: inline-block;
+  min-width: 260px;
+  max-width: 100%;
+  margin: 8px 0 14px;
+  border: 4px solid #000;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111;
+}
+
+.derrota-caixa img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  transform: rotate(-4deg);
+}
+
+.derrota-caixa .ko {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff2b2b;
+  text-shadow: 4px 4px 0 #000;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
